@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barry Airlines – Fly Beyond Imagination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --navy: #0B1A3B;
+    --navy-mid: #122347;
+    --navy-light: #1A3060;
+    --white: #FAFAF8;
+    --cream: #F5F0E8;
+    --silver: #A0AABB;
+    --dark: #060E1E;
+    --text-muted: #6A7A95;
+    --success: #2ECC71;
+    --error: #E74C3C;
+    --shadow-gold: 0 0 40px rgba(201,168,76,0.2);
+    --gradient-gold: linear-gradient(135deg, #C9A84C, #E8C96A, #C9A84C);
+    --gradient-navy: linear-gradient(160deg, #0B1A3B, #122347, #1A3060);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(201,168,76,0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transition: transform 0.15s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  body:has(a:hover) .cursor-ring,
+  body:has(button:hover) .cursor-ring { width: 54px; height: 54px; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    background: rgba(6,14,30,0.85);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(6,14,30,0.97);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: var(--gradient-gold);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: var(--shadow-gold);
+  }
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(250,250,248,0.75);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-actions {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .btn-login {
+    padding: 8px 20px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-login:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  .btn-cta {
+    padding: 8px 20px;
+    background: var(--gradient-gold);
+    border: none; border-radius: 6px;
+    color: var(--navy);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { width: 26px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 0 8%;
+    overflow: hidden;
+  }
+
+  .hero-video-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #060E1E 0%, #0B1A3B 40%, #0D2450 70%, #060E1E 100%);
+    z-index: 0;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb-1 { width: 500px; height: 500px; background: rgba(201,168,76,0.08); right: 10%; top: 15%; }
+  .hero-orb-2 { width: 300px; height: 300px; background: rgba(26,48,96,0.5); right: 30%; top: 50%; animation-delay: -3s; }
+  .hero-orb-3 { width: 200px; height: 200px; background: rgba(201,168,76,0.05); left: 5%; bottom: 20%; animation-delay: -6s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 100px;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    background: rgba(201,168,76,0.06);
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-headline em {
+    font-style: italic;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 16px; font-weight: 300;
+    color: var(--silver);
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .hero-actions {
+    margin-top: 44px;
+    display: flex; align-items: center; gap: 20px;
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px;
+    background: var(--gradient-gold);
+    border: none; border-radius: 8px;
+    color: var(--navy);
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.4);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(201,168,76,0.6); }
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px;
+    border: 1px solid rgba(250,250,248,0.2);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; left: 8%; right: 8%;
+    display: flex; align-items: center; gap: 60px;
+    z-index: 2;
+    animation: fadeUp 0.8s ease 1s both;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 30px;
+  }
+  .hero-stat-item { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--silver);
+    margin-top: 6px;
+  }
+  .hero-stat-divider { width: 1px; height: 40px; background: rgba(201,168,76,0.2); }
+
+  /* ─── BOOKING ENGINE ─── */
+  #booking {
+    position: relative;
+    background: var(--navy);
+    padding: 70px 5%;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+
+  .booking-tabs {
+    display: flex; gap: 4px;
+    margin-bottom: 32px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+  }
+  .booking-tab {
+    padding: 10px 24px;
+    border: none; border-radius: 8px;
+    background: transparent;
+    color: var(--silver);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .booking-tab.active {
+    background: var(--gradient-gold);
+    color: var(--navy);
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .booking-tab:not(.active):hover { color: var(--white); }
+
+  .booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 180px;
+    gap: 16px;
+    align-items: end;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .form-input-wrap { position: relative; }
+  .form-input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--gold); background: rgba(201,168,76,0.05); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+  .form-input::placeholder { color: var(--text-muted); }
+  .form-icon {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold); font-size: 18px;
+    pointer-events: none;
+  }
+
+  .form-passengers {
+    position: relative;
+  }
+  .passengers-dropdown {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 16px;
+    z-index: 100;
+    display: none;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .passengers-dropdown.open { display: block; }
+  .passenger-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .passenger-row:last-child { border-bottom: none; }
+  .passenger-info h4 { font-size: 14px; color: var(--white); }
+  .passenger-info span { font-size: 11px; color: var(--text-muted); }
+  .passenger-counter {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .counter-btn {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent;
+    color: var(--gold);
+    font-size: 18px; line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .counter-btn:hover { background: var(--gold); color: var(--navy); }
+  .counter-val { font-size: 16px; font-weight: 600; color: var(--white); min-width: 20px; text-align: center; }
+
+  .btn-search-flights {
+    width: 100%;
+    padding: 15px;
+    background: var(--gradient-gold);
+    border: none; border-radius: 8px;
+    color: var(--navy);
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .btn-search-flights:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.5); }
+
+  /* cabin class select */
+  .form-select {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    appearance: none;
+  }
+  .form-select:focus { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .form-select option { background: var(--navy-mid); color: var(--white); }
+
+  /* ─── DESTINATIONS ─── */
+  #destinations {
+    padding: 100px 5%;
+    background: var(--dark);
+  }
+
+  .destinations-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 50px;
+  }
+
+  .btn-view-all {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 2px;
+    transition: gap 0.3s;
+    cursor: pointer; border-top: none; border-left: none; border-right: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-view-all:hover { gap: 16px; }
+
+  .dest-filters {
+    display: flex; gap: 10px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .dest-filter {
+    padding: 8px 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--silver);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+  }
+  .dest-filter.active, .dest-filter:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .dest-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    aspect-ratio: 4/3;
+  }
+  .dest-card:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+  .dest-card:hover { transform: scale(1.02); }
+  .dest-card-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.5s ease;
+  }
+  .dest-card:hover .dest-card-bg { transform: scale(1.08); }
+
+  .dest-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(6,14,30,0.95) 0%, rgba(6,14,30,0.2) 60%, transparent 100%);
+  }
+  .dest-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+  .dest-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(201,168,76,0.9);
+    border-radius: 100px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .dest-city {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+  }
+  .dest-card:first-child .dest-city { font-size: 40px; }
+  .dest-country { font-size: 13px; color: var(--silver); margin-top: 4px; }
+  .dest-price {
+    margin-top: 12px;
+    font-size: 22px; font-weight: 700;
+    color: var(--gold);
+  }
+  .dest-price span { font-size: 12px; font-weight: 400; color: var(--silver); }
+
+  /* gradient destination backgrounds */
+  .dest-dubai { background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #4a1942, #8B4513); }
+  .dest-paris { background: linear-gradient(135deg, #1a1a3e, #2e2e6e, #8B6914, #4a3a1a); }
+  .dest-tokyo { background: linear-gradient(135deg, #0a1a2e, #1a3a5e, #2e4a7e, #ff6b6b20); }
+  .dest-london { background: linear-gradient(135deg, #1a2a1a, #2a3a2a, #3a4a3a, #4a3a2a); }
+  .dest-ny { background: linear-gradient(135deg, #0a0a2e, #1a1a4e, #2e2e7e, #4e4e9e); }
+
+  /* ─── EXPERIENCE (Cabins) ─── */
+  #experience {
+    padding: 100px 5%;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .experience-bg-line {
+    position: absolute;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.1), transparent);
+    top: 0;
+  }
+  .experience-bg-line:nth-child(1) { left: 25%; }
+  .experience-bg-line:nth-child(2) { left: 50%; }
+  .experience-bg-line:nth-child(3) { left: 75%; }
+
+  .cabin-tabs {
+    display: flex; gap: 0;
+    margin: 40px 0;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cabin-tab {
+    flex: 1;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+    border-right: 1px solid rgba(201,168,76,0.15);
+  }
+  .cabin-tab:last-child { border-right: none; }
+  .cabin-tab-name {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--silver);
+    display: block;
+  }
+  .cabin-tab-desc { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .cabin-tab.active {
+    background: linear-gradient(180deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+  }
+  .cabin-tab.active .cabin-tab-name { color: var(--gold); }
+
+  .cabin-showcase {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    min-height: 400px;
+  }
+  .cabin-panel { display: none; }
+  .cabin-panel.active { display: contents; }
+
+  .cabin-img-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .cabin-img {
+    width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    transition: transform 0.5s ease;
+  }
+  .cabin-img-wrap:hover .cabin-img { transform: scale(1.04); }
+  .cabin-img-badge {
+    position: absolute; top: 20px; left: 20px;
+    padding: 8px 16px;
+    background: rgba(201,168,76,0.9);
+    border-radius: 100px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--navy);
+    text-transform: uppercase;
+  }
+
+  .cabin-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 400;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cabin-info h3 em { color: var(--gold); font-style: italic; }
+  .cabin-info p { font-size: 15px; color: var(--silver); line-height: 1.8; margin-bottom: 30px; }
+
+  .cabin-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .cabin-features li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--white);
+  }
+  .cabin-features li::before {
+    content: '';
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2.5'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: 12px; background-position: center; background-repeat: no-repeat;
+  }
+
+  /* Gradient cabin images */
+  .cabin-first { background: linear-gradient(135deg, #1a0a3e 0%, #2d1b6e 30%, #8B6914 60%, #C9A84C 100%); }
+  .cabin-business { background: linear-gradient(135deg, #0a1a3e 0%, #1a2d6e 30%, #2d4a8B 60%, #C9A84C40 100%); }
+  .cabin-premium { background: linear-gradient(135deg, #0a2e1a 0%, #1a6e2d 30%, #2d8B4a 60%, #C9A84C30 100%); }
+  .cabin-economy { background: linear-gradient(135deg, #1a1a3e 0%, #3a3a6e 40%, #5a5a8B 70%, #C9A84C20 100%); }
+
+  /* ─── OFFERS ─── */
+  #offers {
+    padding: 100px 5%;
+    background: var(--dark);
+  }
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .offer-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--navy);
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .offer-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--shadow-gold);
+  }
+  .offer-img {
+    height: 180px;
+    background-size: cover; background-position: center;
+    position: relative;
+  }
+  .offer-discount {
+    position: absolute; top: 16px; right: 16px;
+    padding: 6px 14px;
+    background: #E74C3C;
+    border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    color: #fff;
+  }
+  .offer-body { padding: 24px; }
+  .offer-title { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .offer-desc { font-size: 13px; color: var(--silver); line-height: 1.6; margin-bottom: 20px; }
+  .offer-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .offer-validity { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; }
+  .offer-price { font-size: 22px; font-weight: 700; color: var(--gold); }
+  .offer-price span { font-size: 12px; color: var(--silver); }
+
+  .offer-img-1 { background: linear-gradient(135deg, #8B0000, #FF4500, #FF6347, #FFA500); }
+  .offer-img-2 { background: linear-gradient(135deg, #003366, #0066CC, #00AAFF, #00CCFF); }
+  .offer-img-3 { background: linear-gradient(135deg, #004400, #008800, #00CC44, #C9A84C40); }
+
+  /* ─── LOYALTY ─── */
+  #loyalty {
+    padding: 100px 5%;
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+
+  .loyalty-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .loyalty-tiers {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-top: 40px;
+  }
+  .tier-card {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .tier-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .tier-card:hover { transform: translateX(8px); }
+
+  .tier-classic { background: rgba(160,170,187,0.06); border-color: rgba(160,170,187,0.2); }
+  .tier-classic:hover, .tier-classic.active { border-color: var(--silver); }
+  .tier-silver { background: rgba(192,192,192,0.06); border-color: rgba(192,192,192,0.2); }
+  .tier-silver:hover, .tier-silver.active { border-color: silver; }
+  .tier-gold { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.25); }
+  .tier-gold:hover, .tier-gold.active { border-color: var(--gold); box-shadow: var(--shadow-gold); }
+  .tier-platinum { background: rgba(230,230,250,0.06); border-color: rgba(230,230,250,0.2); }
+  .tier-platinum:hover, .tier-platinum.active { border-color: #E0E0FA; }
+
+  .tier-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .tier-classic .tier-icon { background: rgba(160,170,187,0.12); }
+  .tier-silver .tier-icon { background: rgba(192,192,192,0.12); }
+  .tier-gold .tier-icon { background: rgba(201,168,76,0.15); }
+  .tier-platinum .tier-icon { background: rgba(230,230,250,0.1); }
+
+  .tier-info h4 { font-size: 15px; font-weight: 600; color: var(--white); }
+  .tier-info p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .tier-pts {
+    margin-left: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; color: var(--gold);
+  }
+
+  .loyalty-visual {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .loyalty-card-3d {
+    width: 360px; height: 210px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0B1A3B 0%, #1A3060 40%, #C9A84C 100%);
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.3);
+    animation: cardFloat 6s ease-in-out infinite;
+    overflow: hidden;
+  }
+  .loyalty-card-3d::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 30%, rgba(201,168,76,0.2), transparent 60%);
+  }
+  @keyframes cardFloat {
+    0%,100% { transform: rotateY(-10deg) rotateX(5deg) translateY(0); }
+    50% { transform: rotateY(-6deg) rotateX(8deg) translateY(-15px); }
+  }
+  .loyalty-card-chip {
+    position: absolute; top: 24px; left: 24px;
+    width: 44px; height: 34px;
+    background: linear-gradient(135deg, #E8C96A, #C9A84C);
+    border-radius: 6px;
+  }
+  .loyalty-card-logo {
+    position: absolute; top: 20px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--gold);
+  }
+  .loyalty-card-num {
+    position: absolute; bottom: 60px; left: 24px;
+    font-family: monospace; font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.12em;
+  }
+  .loyalty-card-name {
+    position: absolute; bottom: 28px; left: 24px;
+    font-size: 14px; font-weight: 600;
+    color: var(--white); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .loyalty-card-tier {
+    position: absolute; bottom: 28px; right: 24px;
+    font-size: 12px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .loyalty-orbits {
+    position: absolute; inset: -60px;
+    pointer-events: none;
+  }
+  .orbit-ring {
+    position: absolute; inset: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    animation: orbRotate 20s linear infinite;
+  }
+  .orbit-ring:nth-child(1) { width: 460px; height: 460px; }
+  .orbit-ring:nth-child(2) { width: 380px; height: 380px; animation-duration: 15s; animation-direction: reverse; }
+  @keyframes orbRotate { from {transform: translate(-50%,-50%) rotate(0)} to {transform: translate(-50%,-50%) rotate(360deg)} }
+
+  /* ─── FLEET ─── */
+  #fleet {
+    padding: 100px 5%;
+    background: var(--dark);
+  }
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .fleet-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--navy);
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .fleet-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .fleet-aircraft-viz {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    background: linear-gradient(135deg, rgba(11,26,59,0.8), rgba(26,48,96,0.8));
+    position: relative; overflow: hidden;
+  }
+  .fleet-aircraft-viz::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.12), transparent 60%);
+  }
+  .fleet-body { padding: 24px; }
+  .fleet-model {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .fleet-specs {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .fleet-spec {
+    font-size: 12px; color: var(--silver);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .fleet-spec strong { color: var(--gold); font-size: 14px; }
+
+  /* ─── CHECK-IN ─── */
+  #checkin {
+    padding: 100px 5%;
+    background: var(--navy);
+  }
+  .checkin-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 50px;
+  }
+  .checkin-card {
+    padding: 32px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(201,168,76,0.12);
+    background: rgba(255,255,255,0.02);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .checkin-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gradient-gold);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .checkin-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+  .checkin-card:hover::before { opacity: 0.04; }
+  .checkin-icon { font-size: 48px; display: block; margin-bottom: 16px; position: relative; z-index: 1; }
+  .checkin-title { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 8px; position: relative; z-index: 1; }
+  .checkin-desc { font-size: 13px; color: var(--silver); line-height: 1.6; position: relative; z-index: 1; }
+
+  /* ─── DESTINATIONS MAP ─── */
+  #map-section {
+    padding: 100px 5%;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .world-map-container {
+    margin-top: 50px;
+    position: relative;
+    background: rgba(11,26,59,0.5);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 20px;
+    padding: 40px;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .world-map-svg {
+    width: 100%; opacity: 0.3;
+    color: var(--gold);
+  }
+  .map-routes {
+    position: absolute; inset: 40px;
+    pointer-events: none;
+  }
+  .route-line {
+    stroke: var(--gold);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 6 4;
+    animation: dashFlow 3s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes dashFlow { from{stroke-dashoffset:100} to{stroke-dashoffset:0} }
+  .map-dot {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 16px rgba(201,168,76,0.8), 0 0 40px rgba(201,168,76,0.3);
+    animation: dotPulse 2s ease-in-out infinite;
+    transform: translate(-50%,-50%);
+  }
+  @keyframes dotPulse { 0%,100%{box-shadow:0 0 12px rgba(201,168,76,0.8),0 0 30px rgba(201,168,76,0.3)} 50%{box-shadow:0 0 24px rgba(201,168,76,1),0 0 60px rgba(201,168,76,0.6)} }
+  .map-dot-label {
+    position: absolute;
+    font-size: 11px; font-weight: 500;
+    color: var(--gold);
+    white-space: nowrap;
+    transform: translateX(-50%);
+    top: 16px;
+  }
+  .map-hub {
+    position: absolute; transform: translate(-50%,-50%);
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 6px rgba(201,168,76,0.2), 0 0 30px rgba(201,168,76,0.6);
+  }
+
+  .map-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-top: 30px;
+    justify-content: center;
+  }
+  .map-stat {
+    text-align: center;
+  }
+  .map-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 600;
+    color: var(--gold);
+    display: block;
+  }
+  .map-stat-lbl { font-size: 12px; color: var(--silver); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ─── NEWS ─── */
+  #news {
+    padding: 100px 5%;
+    background: var(--navy);
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .news-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .news-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .news-img {
+    height: 200px;
+    background-size: cover; background-position: center;
+  }
+  .news-img-1 { background: linear-gradient(135deg, #1a3a6e, #2a6aAA, #C9A84C40); }
+  .news-img-2 { background: linear-gradient(135deg, #3e1a1a, #8B2222, #C9A84C30); }
+  .news-img-3 { background: linear-gradient(135deg, #1a3a1a, #2a7a3a, #C9A84C20); }
+  .news-body { padding: 24px; }
+  .news-cat {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .news-title { font-size: 17px; font-weight: 600; color: var(--white); line-height: 1.4; margin-bottom: 10px; }
+  .news-excerpt { font-size: 13px; color: var(--silver); line-height: 1.6; margin-bottom: 16px; }
+  .news-footer { display: flex; justify-content: space-between; align-items: center; }
+  .news-date { font-size: 12px; color: var(--text-muted); }
+  .news-read { font-size: 12px; color: var(--gold); font-weight: 500; display: flex; align-items: center; gap: 4px; }
+
+  /* ─── APP SECTION ─── */
+  #app-section {
+    padding: 100px 5%;
+    background: var(--dark);
+  }
+  .app-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    background: var(--navy);
+    border-radius: 24px;
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 60px;
+    position: relative; overflow: hidden;
+  }
+  .app-inner::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08), transparent);
+    pointer-events: none;
+  }
+  .app-features { display: flex; flex-direction: column; gap: 24px; margin: 32px 0; }
+  .app-feature {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px; border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    transition: background 0.3s;
+  }
+  .app-feature:hover { background: rgba(201,168,76,0.05); }
+  .app-feature-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(201,168,76,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .app-feature-text h4 { font-size: 15px; font-weight: 600; color: var(--white); }
+  .app-feature-text p { font-size: 13px; color: var(--silver); margin-top: 4px; }
+
+  .app-store-btns { display: flex; gap: 12px; }
+  .store-btn {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 24px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    text-decoration: none; color: var(--white);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.3s; cursor: pointer;
+  }
+  .store-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); transform: translateY(-2px); }
+  .store-btn-icon { font-size: 28px; }
+  .store-btn-text { display: flex; flex-direction: column; }
+  .store-btn-sub { font-size: 10px; color: var(--silver); letter-spacing: 0.05em; }
+  .store-btn-name { font-size: 15px; font-weight: 600; }
+
+  .app-phone-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone-frame {
+    width: 260px; height: 520px;
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    border-radius: 40px;
+    border: 3px solid rgba(201,168,76,0.3);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6), var(--shadow-gold);
+    animation: phoneFloat 5s ease-in-out infinite;
+  }
+  @keyframes phoneFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-16px) rotate(0deg)} }
+  .phone-screen {
+    position: absolute; inset: 20px 10px;
+    background: linear-gradient(180deg, #0B1A3B, #122347);
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .phone-status {
+    padding: 10px 16px 6px;
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--white);
+  }
+  .phone-app-header {
+    padding: 12px 16px;
+    background: var(--gradient-gold);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .phone-app-header span { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .phone-content { padding: 16px; flex: 1; }
+  .phone-flight-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px; padding: 14px;
+    border: 1px solid rgba(201,168,76,0.2);
+    margin-bottom: 12px;
+  }
+  .phone-flight-route { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .phone-airport { font-size: 20px; font-weight: 700; color: var(--white); }
+  .phone-arrow { color: var(--gold); font-size: 16px; flex: 1; text-align: center; }
+  .phone-flight-time { font-size: 10px; color: var(--silver); }
+
+  /* ─── NEWSLETTER ─── */
+  #newsletter {
+    padding: 80px 5%;
+    background: linear-gradient(135deg, #0B1A3B, #122347);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    text-align: center;
+  }
+  .newsletter-form {
+    display: flex; gap: 12px;
+    max-width: 500px; margin: 30px auto 0;
+  }
+  .newsletter-input {
+    flex: 1;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    color: var(--white);
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+  }
+  .newsletter-input:focus { border-color: var(--gold); }
+  .newsletter-input::placeholder { color: var(--text-muted); }
+  .btn-newsletter {
+    padding: 14px 28px;
+    background: var(--gradient-gold);
+    border: none; border-radius: 10px;
+    color: var(--navy);
+    font-size: 13px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; letter-spacing: 0.05em;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .btn-newsletter:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    padding: 80px 5% 40px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 60px; padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand p {
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.7; margin-top: 16px; max-width: 280px;
+  }
+  .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    color: var(--silver);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; transition: all 0.3s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+
+  .footer-col h4 {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: 14px; color: var(--silver); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 40px;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-legal {
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .footer-legal a {
+    font-size: 12px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-legal a:hover { color: var(--silver); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(6,14,30,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 8000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--navy);
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px;
+    width: 90%; max-width: 480px;
+    position: relative;
+    transform: translateY(30px);
+    transition: transform 0.3s;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--silver);
+    font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 400;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .modal-sub { font-size: 14px; color: var(--silver); margin-bottom: 30px; }
+  .modal-form { display: flex; flex-direction: column; gap: 16px; }
+  .modal-input {
+    width: 100%; padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; color: var(--white);
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    outline: none; transition: all 0.3s;
+  }
+  .modal-input:focus { border-color: var(--gold); }
+  .modal-input::placeholder { color: var(--text-muted); }
+  .modal-divider { text-align: center; position: relative; color: var(--text-muted); font-size: 13px; }
+  .modal-divider::before, .modal-divider::after {
+    content: '';
+    position: absolute; top: 50%;
+    width: 42%; height: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+  .modal-divider::before { left: 0; }
+  .modal-divider::after { right: 0; }
+  .modal-tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .modal-tab {
+    flex: 1; padding: 12px; text-align: center;
+    border: none; background: transparent;
+    color: var(--silver); font-size: 14px; font-weight: 500;
+    cursor: pointer; border-bottom: 2px solid transparent;
+    transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+  }
+  .modal-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ─── FLIGHT RESULTS ─── */
+  .results-overlay {
+    position: fixed; inset: 0;
+    background: rgba(6,14,30,0.95);
+    backdrop-filter: blur(16px);
+    z-index: 7000;
+    overflow-y: auto;
+    padding: 80px 5% 40px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .results-overlay.open { opacity: 1; pointer-events: all; }
+  .results-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px;
+  }
+  .results-back {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--gold);
+    cursor: pointer; border: none; background: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: gap 0.3s;
+  }
+  .results-back:hover { gap: 14px; }
+  .results-list { display: flex; flex-direction: column; gap: 16px; }
+  .flight-result-card {
+    background: var(--navy);
+    border-radius: 16px;
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 200px;
+    align-items: center;
+    gap: 30px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .flight-result-card:hover { border-color: rgba(201,168,76,0.4); box-shadow: var(--shadow-gold); }
+  .fr-airport { font-size: 32px; font-weight: 700; color: var(--white); font-family: 'Cormorant Garamond', serif; }
+  .fr-city { font-size: 12px; color: var(--silver); margin-top: 4px; }
+  .fr-time { font-size: 14px; color: var(--text-muted); }
+  .fr-middle { text-align: center; }
+  .fr-duration { font-size: 13px; color: var(--silver); }
+  .fr-line { height: 1px; background: rgba(201,168,76,0.3); margin: 8px 0; position: relative; }
+  .fr-line::after { content:'✈'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--gold); font-size:16px; background:var(--navy); padding:0 8px; }
+  .fr-stops { font-size: 12px; color: var(--text-muted); }
+  .fr-price-col { text-align: right; }
+  .fr-price { font-size: 28px; font-weight: 700; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+  .fr-price-sub { font-size: 12px; color: var(--silver); }
+  .fr-select {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--gradient-gold);
+    border: none; border-radius: 8px;
+    color: var(--navy); font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+  }
+  .fr-select:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,0.4); }
+  .fr-cabin-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px; font-weight: 600;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    margin-top: 6px;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px;
+    padding: 16px 24px;
+    background: var(--navy);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    color: var(--white);
+    font-size: 14px;
+    z-index: 9999;
+    transform: translateX(120%);
+    transition: transform 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(0); }
+  .toast-icon { font-size: 22px; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-nav {
+    position: fixed; inset: 0;
+    background: rgba(6,14,30,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 8500;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 32px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .mobile-nav.open { opacity: 1; pointer-events: all; }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 400;
+    color: var(--white); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+  .mobile-nav-close {
+    position: absolute; top: 24px; right: 5%;
+    font-size: 32px; color: var(--silver);
+    cursor: pointer; border: none; background: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 1100px) {
+    .booking-form { grid-template-columns: 1fr 1fr 1fr; }
+    .destinations-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card:first-child { grid-column: span 2; }
+    .fleet-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .flight-result-card { grid-template-columns: 1fr 1fr; gap: 16px; }
+  }
+  @media(max-width: 900px) {
+    .nav-links, .nav-actions { display: none; }
+    .nav-hamburger { display: flex; }
+    .booking-form { grid-template-columns: 1fr 1fr; }
+    .cabin-showcase { grid-template-columns: 1fr; }
+    .loyalty-inner { grid-template-columns: 1fr; }
+    .loyalty-visual { display: none; }
+    .offers-grid { grid-template-columns: 1fr 1fr; }
+    .checkin-grid { grid-template-columns: 1fr 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .app-inner { grid-template-columns: 1fr; }
+    .phone-frame { display: none; }
+    .hero-stats { flex-wrap: wrap; gap: 30px; }
+    .hero-stat-divider { display: none; }
+  }
+  @media(max-width: 600px) {
+    .booking-form { grid-template-columns: 1fr; }
+    .destinations-grid { grid-template-columns: 1fr; }
+    .dest-card:first-child { grid-column: 1; }
+    .offers-grid { grid-template-columns: 1fr; }
+    .checkin-grid { grid-template-columns: 1fr 1fr; }
+    .fleet-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .footer-top { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+  }
+
+  /* ─── SCROLL BAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* ─── LOADING SCREEN ─── */
+  #loading {
+    position: fixed; inset: 0;
+    background: var(--dark);
+    z-index: 99999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s ease 0.5s, visibility 0.8s ease 0.5s;
+  }
+  #loading.done { opacity: 0; visibility: hidden; }
+  .loading-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+  }
+  .loading-logo span { color: var(--gold); }
+  .loading-bar {
+    width: 200px; height: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 1px; overflow: hidden;
+  }
+  .loading-progress {
+    height: 100%;
+    background: var(--gradient-gold);
+    width: 0%;
+    transition: width 1.2s ease;
+  }
+  .loading-pct { font-size: 12px; color: var(--silver); margin-top: 12px; }
+
+  /* Checkin panel */
+  .checkin-panel { display: none; }
+  .checkin-panel.active { display: block; }
+
+  .manage-form {
+    max-width: 500px; margin: 40px auto 0;
+  }
+  .manage-form .form-group { margin-bottom: 16px; }
+
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loading Screen -->
+<div id="loading">
+  <div class="loading-logo">Barry <span>Airlines</span></div>
+  <div class="loading-bar"><div class="loading-progress" id="loadProgress"></div></div>
+  <div class="loading-pct" id="loadPct">0%</div>
+</div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#booking" onclick="closeMobileNav()">Book</a>
+  <a href="#destinations" onclick="closeMobileNav()">Destinations</a>
+  <a href="#experience" onclick="closeMobileNav()">Experience</a>
+  <a href="#offers" onclick="closeMobileNav()">Offers</a>
+  <a href="#loyalty" onclick="closeMobileNav()">Barry Miles</a>
+  <a href="#fleet" onclick="closeMobileNav()">Fleet</a>
+  <a href="#checkin" onclick="closeMobileNav()">Check-In</a>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">✈</div>
+    <div class="nav-logo-text">Barry <span>Airlines</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#loyalty">Barry Miles</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#checkin">Check-In</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-login" onclick="openModal('login')">Sign In</button>
+    <button class="btn-cta" onclick="openModal('register')">Join Barry Miles</button>
+  </div>
+  <div class="nav-hamburger" onclick="openMobileNav()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-video-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      World's Most Awarded Airline · 2025
+    </div>
+    <h1 class="hero-headline">
+      Fly Beyond<br><em>Imagination</em>
+    </h1>
+    <p class="hero-sub">
+      Experience luxury reimagined at 40,000 feet. Barry Airlines connects you to 180+ destinations with unmatched elegance, comfort, and service.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">
+        Book a Flight
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#experience" class="btn-secondary">
+        Explore Cabins
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">180+</div>
+      <div class="hero-stat-label">Destinations</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">98M+</div>
+      <div class="hero-stat-label">Passengers / Year</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">250+</div>
+      <div class="hero-stat-label">Aircraft Fleet</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">5★</div>
+      <div class="hero-stat-label">Skytrax Rating</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">40+</div>
+      <div class="hero-stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOKING ENGINE ─── -->
+<section id="booking">
+  <div class="section-label">Travel Planning</div>
+  <div class="section-title">Book Your Journey</div>
+
+  <div class="booking-tabs">
+    <button class="booking-tab active" onclick="setTripType(this,'roundtrip')">🔄 Round Trip</button>
+    <button class="booking-tab" onclick="setTripType(this,'oneway')">➡️ One Way</button>
+    <button class="booking-tab" onclick="setTripType(this,'multicity')">🗺️ Multi-City</button>
+  </div>
+
+  <div class="booking-form" id="bookingForm">
+    <div class="form-group">
+      <label class="form-label">🛫 From</label>
+      <div class="form-input-wrap">
+        <span class="form-icon">📍</span>
+        <input class="form-input" type="text" placeholder="City or Airport" id="fromInput" list="airportList">
+        <datalist id="airportList">
+          <option value="Dubai (DXB)">
+          <option value="London Heathrow (LHR)">
+          <option value="New York JFK (JFK)">
+          <option value="Paris CDG (CDG)">
+          <option value="Tokyo Narita (NRT)">
+          <option value="Sydney (SYD)">
+          <option value="Singapore (SIN)">
+          <option value="Los Angeles (LAX)">
+          <option value="Frankfurt (FRA)">
+          <option value="Hong Kong (HKG)">
+          <option value="Mumbai (BOM)">
+          <option value="Toronto (YYZ)">
+          <option value="Barcelona (BCN)">
+          <option value="Amsterdam (AMS)">
+          <option value="Istanbul (IST)">
+        </datalist>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">🛬 To</label>
+      <div class="form-input-wrap">
+        <span class="form-icon">🏁</span>
+        <input class="form-input" type="text" placeholder="City or Airport" id="toInput" list="airportList">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">📅 Departure</label>
+      <div class="form-input-wrap">
+        <span class="form-icon">🗓</span>
+        <input class="form-input" type="date" id="depDate">
+      </div>
+    </div>
+
+    <div class="form-group" id="returnGroup">
+      <label class="form-label">📅 Return</label>
+      <div class="form-input-wrap">
+        <span class="form-icon">🗓</span>
+        <input class="form-input" type="date" id="retDate">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">💺 Cabin</label>
+      <div class="form-input-wrap">
+        <span class="form-icon">✈️</span>
+        <select class="form-select" id="cabinClass">
+          <option value="economy">Economy</option>
+          <option value="premium">Premium Economy</option>
+          <option value="business">Business</option>
+          <option value="first">First Class</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group form-passengers">
+      <label class="form-label">👥 Passengers</label>
+      <div class="form-input-wrap">
+        <span class="form-icon">👤</span>
+        <input class="form-input" readonly id="passDisplay" value="1 Adult" style="cursor:pointer"
+          onclick="togglePassengers()">
+      </div>
+      <div class="passengers-dropdown" id="passDropdown">
+        <div class="passenger-row">
+          <div class="passenger-info">
+            <h4>Adults</h4><span>12+ years</span>
+          </div>
+          <div class="passenger-counter">
+            <button class="counter-btn" onclick="adjustPax('adults',-1)">−</button>
+            <span class="counter-val" id="adultsVal">1</span>
+            <button class="counter-btn" onclick="adjustPax('adults',1)">+</button>
+          </div>
+        </div>
+        <div class="passenger-row">
+          <div class="passenger-info">
+            <h4>Children</h4><span>2–11 years</span>
+          </div>
+          <div class="passenger-counter">
+            <button class="counter-btn" onclick="adjustPax('children',-1)">−</button>
+            <span class="counter-val" id="childrenVal">0</span>
+            <button class="counter-btn" onclick="adjustPax('children',1)">+</button>
+          </div>
+        </div>
+        <div class="passenger-row">
+          <div class="passenger-info">
+            <h4>Infants</h4><span>Under 2 years</span>
+          </div>
+          <div class="passenger-counter">
+            <button class="counter-btn" onclick="adjustPax('infants',-1)">−</button>
+            <span class="counter-val" id="infantsVal">0</span>
+            <button class="counter-btn" onclick="adjustPax('infants',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" style="grid-column: 1 / -1; display:flex; justify-content:flex-end; margin-top:8px;">
+      <button class="btn-search-flights" style="width:220px" onclick="searchFlights()">
+        ✈ Search Flights
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DESTINATIONS ─── -->
+<section id="destinations">
+  <div class="destinations-header reveal">
+    <div>
+      <div class="section-label">Where To</div>
+      <div class="section-title">Explore the World</div>
+    </div>
+    <button class="btn-view-all">View All Destinations →</button>
+  </div>
+
+  <div class="dest-filters reveal">
+    <button class="dest-filter active" onclick="filterDest(this,'all')">All</button>
+    <button class="dest-filter" onclick="filterDest(this,'europe')">Europe</button>
+    <button class="dest-filter" onclick="filterDest(this,'asia')">Asia</button>
+    <button class="dest-filter" onclick="filterDest(this,'americas')">Americas</button>
+    <button class="dest-filter" onclick="filterDest(this,'africa')">Africa</button>
+    <button class="dest-filter" onclick="filterDest(this,'mena')">Middle East</button>
+  </div>
+
+  <div class="destinations-grid reveal" id="destGrid">
+    <div class="dest-card" onclick="quickBook('Dubai')">
+      <div class="dest-card-bg dest-dubai"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-tag">🔥 Most Popular</span>
+        <div class="dest-city">Dubai</div>
+        <div class="dest-country">United Arab Emirates</div>
+        <div class="dest-price">from <strong>$489</strong> <span>/ Economy Return</span></div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="quickBook('Paris')">
+      <div class="dest-card-bg dest-paris"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-tag">✨ Featured</span>
+        <div class="dest-city">Paris</div>
+        <div class="dest-country">France</div>
+        <div class="dest-price">from <strong>$610</strong></div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="quickBook('Tokyo')">
+      <div class="dest-card-bg dest-tokyo"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-tag">🗾 Asia</span>
+        <div class="dest-city">Tokyo</div>
+        <div class="dest-country">Japan</div>
+        <div class="dest-price">from <strong>$780</strong></div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="quickBook('London')">
+      <div class="dest-card-bg dest-london"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-tag">🇬🇧 Europe</span>
+        <div class="dest-city">London</div>
+        <div class="dest-country">United Kingdom</div>
+        <div class="dest-price">from <strong>$545</strong></div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="quickBook('New York')">
+      <div class="dest-card-bg dest-ny"></div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <span class="dest-tag">🗽 Americas</span>
+        <div class="dest-city">New York</div>
+        <div class="dest-country">United States</div>
+        <div class="dest-price">from <strong>$699</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="experience-bg-line"></div>
+  <div class="experience-bg-line"></div>
+  <div class="experience-bg-line"></div>
+
+  <div class="reveal">
+    <div class="section-label">Onboard Experience</div>
+    <div class="section-title">Your Cabin, Your World</div>
+  </div>
+
+  <div class="cabin-tabs reveal">
+    <button class="cabin-tab active" onclick="showCabin('first',this)">
+      <span class="cabin-tab-name">👑 First Class</span>
+      <span class="cabin-tab-desc">Ultimate luxury</span>
+    </button>
+    <button class="cabin-tab" onclick="showCabin('business',this)">
+      <span class="cabin-tab-name">💼 Business</span>
+      <span class="cabin-tab-desc">Premium comfort</span>
+    </button>
+    <button class="cabin-tab" onclick="showCabin('premium',this)">
+      <span class="cabin-tab-name">⭐ Premium Economy</span>
+      <span class="cabin-tab-desc">Enhanced experience</span>
+    </button>
+    <button class="cabin-tab" onclick="showCabin('economy',this)">
+      <span class="cabin-tab-name">✈ Economy</span>
+      <span class="cabin-tab-desc">Smart value</span>
+    </button>
+  </div>
+
+  <div id="cabinContent">
+    <div class="cabin-panel active" id="cabin-first">
+      <div class="cabin-showcase">
+        <div class="cabin-img-wrap">
+          <div class="cabin-img cabin-first"></div>
+          <div class="cabin-img-badge">👑 First Class Suite</div>
+        </div>
+        <div class="cabin-info">
+          <h3>Luxury<br>Beyond <em>Compare</em></h3>
+          <p>Our First Class suites are private sanctuaries in the sky. Floor-to-ceiling privacy doors, a fully flat 82-inch bed with handcrafted mattress, and bespoke service tailored to your every need.</p>
+          <ul class="cabin-features">
+            <li>Private enclosed suite with closing door</li>
+            <li>82-inch fully flat bed with luxury bedding</li>
+            <li>30" 4K Ultra HD entertainment screen</li>
+            <li>In-flight shower spa access</li>
+            <li>Michelin-star dining on fine china</li>
+            <li>Dedicated personal butler service</li>
+            <li>Premium bar with vintage wines & spirits</li>
+          </ul>
+          <div style="margin-top:30px">
+            <button class="btn-primary" onclick="document.getElementById('fromInput').focus()">Book First Class</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cabin-panel" id="cabin-business">
+      <div class="cabin-showcase">
+        <div class="cabin-img-wrap">
+          <div class="cabin-img cabin-business"></div>
+          <div class="cabin-img-badge">💼 Business Class</div>
+        </div>
+        <div class="cabin-info">
+          <h3>Arrive <em>Refreshed</em></h3>
+          <p>Barry Horizons Business Class redefines productivity and rest. Direct aisle access from every seat, premium dining, and an immersive entertainment system ensure you arrive ready to conquer the world.</p>
+          <ul class="cabin-features">
+            <li>All-aisle-access seating configuration</li>
+            <li>Fully flat 78-inch bed with duvet</li>
+            <li>24" 4K entertainment screen</li>
+            <li>Priority boarding and lounge access</li>
+            <li>Gourmet multi-course dining</li>
+            <li>Noise-cancelling headphones by Bose</li>
+          </ul>
+          <div style="margin-top:30px">
+            <button class="btn-primary" onclick="document.getElementById('fromInput').focus()">Book Business</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cabin-panel" id="cabin-premium">
+      <div class="cabin-showcase">
+        <div class="cabin-img-wrap">
+          <div class="cabin-img cabin-premium"></div>
+          <div class="cabin-img-badge">⭐ Premium Economy</div>
+        </div>
+        <div class="cabin-info">
+          <h3>Elevated<br><em>Comfort</em></h3>
+          <p>Premium Economy offers significantly more space, enhanced dining, and exclusive perks that transform a long-haul journey into a genuinely pleasurable experience.</p>
+          <ul class="cabin-features">
+            <li>38" pitch with 8" more legroom</li>
+            <li>Wide 19" reclinable seat</li>
+            <li>Dedicated overhead bin space</li>
+            <li>Enhanced 3-course meal service</li>
+            <li>Welcome drinks and amenity kit</li>
+            <li>Premium check-in and boarding lane</li>
+          </ul>
+          <div style="margin-top:30px">
+            <button class="btn-primary" onclick="document.getElementById('fromInput').focus()">Book Premium Economy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cabin-panel" id="cabin-economy">
+      <div class="cabin-showcase">
+        <div class="cabin-img-wrap">
+          <div class="cabin-img cabin-economy"></div>
+          <div class="cabin-img-badge">✈ Economy Class</div>
+        </div>
+        <div class="cabin-info">
+          <h3>Smart <em>Value</em></h3>
+          <p>Barry Airlines Economy is designed around you. Generous legroom, high-quality meals, and the award-winning Barry World entertainment system make every flight memorable.</p>
+          <ul class="cabin-features">
+            <li>32" pitch — generous legroom</li>
+            <li>On-demand entertainment with 4,000+ titles</li>
+            <li>Complimentary meals and beverages</li>
+            <li>Wi-Fi connectivity on all aircraft</li>
+            <li>30kg checked baggage allowance</li>
+            <li>USB and AC power at every seat</li>
+          </ul>
+          <div style="margin-top:30px">
+            <button class="btn-primary" onclick="document.getElementById('fromInput').focus()">Book Economy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OFFERS ─── -->
+<section id="offers">
+  <div class="destinations-header reveal">
+    <div>
+      <div class="section-label">Exclusive Deals</div>
+      <div class="section-title">Special Offers</div>
+    </div>
+    <button class="btn-view-all">View All Offers →</button>
+  </div>
+
+  <div class="offers-grid reveal">
+    <div class="offer-card">
+      <div class="offer-img offer-img-1">
+        <div class="offer-discount">-30%</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-title">Discover the Gulf</div>
+        <div class="offer-desc">Fly to 12 Middle East destinations at unbeatable prices. Book now and save big on your next adventure.</div>
+        <div class="offer-meta">
+          <div class="offer-validity">Valid until 30 Jun 2025</div>
+          <div class="offer-price">$349 <span>from</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-img offer-img-2">
+        <div class="offer-discount">-25%</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-title">European Summer Escape</div>
+        <div class="offer-desc">Explore 30 European cities with our summer sale. Includes complimentary hotel upgrade at select partners.</div>
+        <div class="offer-meta">
+          <div class="offer-validity">Valid until 15 Jul 2025</div>
+          <div class="offer-price">$510 <span>from</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-img offer-img-3">
+        <div class="offer-discount">-20%</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-title">Business Class Upgrade</div>
+        <div class="offer-desc">Upgrade your economy ticket to Business Class for 20% less. Experience luxury for less this season.</div>
+        <div class="offer-meta">
+          <div class="offer-validity">Valid until 1 Aug 2025</div>
+          <div class="offer-price">$890 <span>from</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOYALTY PROGRAM ─── -->
+<section id="loyalty">
+  <div class="loyalty-inner">
+    <div class="reveal">
+      <div class="section-label">Barry Miles</div>
+      <div class="section-title">Your Loyalty<br>Rewarded</div>
+      <p style="font-size:15px; color:var(--silver); line-height:1.8; margin-top:16px; max-width:480px;">
+        Join over 20 million Barry Miles members. Earn miles on every flight, hotel, car rental, and partner purchase. Redeem for free flights, upgrades, and exclusive experiences.
+      </p>
+      <div class="loyalty-tiers">
+        <div class="tier-card tier-classic active" onclick="selectTier(this)">
+          <div class="tier-icon">🌟</div>
+          <div class="tier-info">
+            <h4>Classic</h4>
+            <p>Welcome to the Barry family</p>
+          </div>
+          <div class="tier-pts">0+ mi</div>
+        </div>
+        <div class="tier-card tier-silver" onclick="selectTier(this)">
+          <div class="tier-icon">🥈</div>
+          <div class="tier-info">
+            <h4>Silver</h4>
+            <p>Priority check-in & extra baggage</p>
+          </div>
+          <div class="tier-pts">25K mi</div>
+        </div>
+        <div class="tier-card tier-gold" onclick="selectTier(this)">
+          <div class="tier-icon">🥇</div>
+          <div class="tier-info">
+            <h4>Gold</h4>
+            <p>Lounge access & upgrade priority</p>
+          </div>
+          <div class="tier-pts">50K mi</div>
+        </div>
+        <div class="tier-card tier-platinum" onclick="selectTier(this)">
+          <div class="tier-icon">💎</div>
+          <div class="tier-info">
+            <h4>Platinum</h4>
+            <p>Ultimate benefits & private transfer</p>
+          </div>
+          <div class="tier-pts">100K mi</div>
+        </div>
+      </div>
+      <div style="margin-top:30px; display:flex; gap:12px;">
+        <button class="btn-primary" onclick="openModal('register')">Join for Free</button>
+        <button class="btn-secondary">Learn More</button>
+      </div>
+    </div>
+    <div class="loyalty-visual reveal">
+      <div class="loyalty-orbits">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+      </div>
+      <div class="loyalty-card-3d">
+        <div class="loyalty-card-chip"></div>
+        <div class="loyalty-card-logo">Barry Airlines</div>
+        <div class="loyalty-card-num">•••• •••• •••• 8472</div>
+        <div class="loyalty-card-name">Gold Member</div>
+        <div class="loyalty-card-tier">⭐ Gold</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FLEET ─── -->
+<section id="fleet">
+  <div class="reveal">
+    <div class="section-label">Our Aircraft</div>
+    <div class="section-title">World-Class Fleet</div>
+  </div>
+  <div class="fleet-grid reveal">
+    <div class="fleet-card">
+      <div class="fleet-aircraft-viz">✈</div>
+      <div class="fleet-body">
+        <div class="fleet-model">Boeing 777X</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>426</strong> seats</span>
+          <span class="fleet-spec"><strong>17,395</strong> km range</span>
+          <span class="fleet-spec"><strong>905</strong> km/h speed</span>
+        </div>
+        <p style="font-size:13px;color:var(--silver);line-height:1.6">
+          The pinnacle of modern aviation. Features the iconic 777X folding wingtip technology and the largest-ever twin-engine aircraft.
+        </p>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-aircraft-viz" style="font-size:72px">🛩</div>
+      <div class="fleet-body">
+        <div class="fleet-model">Airbus A380</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>517</strong> seats</span>
+          <span class="fleet-spec"><strong>15,200</strong> km range</span>
+          <span class="fleet-spec"><strong>903</strong> km/h speed</span>
+        </div>
+        <p style="font-size:13px;color:var(--silver);line-height:1.6">
+          The world's largest passenger aircraft. Double-deck, wide-body, with an unprecedented passenger experience across four cabins.
+        </p>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-aircraft-viz" style="font-size:90px">🛫</div>
+      <div class="fleet-body">
+        <div class="fleet-model">Boeing 787 Dreamliner</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>296</strong> seats</span>
+          <span class="fleet-spec"><strong>14,140</strong> km range</span>
+          <span class="fleet-spec"><strong>903</strong> km/h speed</span>
+        </div>
+        <p style="font-size:13px;color:var(--silver);line-height:1.6">
+          Carbon-composite fuselage delivers 20% better fuel efficiency. Smart windows and higher humidity levels reduce fatigue on ultra-long routes.
+        </p>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-aircraft-viz">🛬</div>
+      <div class="fleet-body">
+        <div class="fleet-model">Airbus A350 XWB</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>369</strong> seats</span>
+          <span class="fleet-spec"><strong>15,000</strong> km range</span>
+          <span class="fleet-spec"><strong>910</strong> km/h speed</span>
+        </div>
+        <p style="font-size:13px;color:var(--silver);line-height:1.6">
+          State-of-the-art aerodynamics with 70% composite materials. Exceptionally quiet cabin atmosphere for a refined travel experience.
+        </p>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-aircraft-viz" style="font-size:68px">🚁</div>
+      <div class="fleet-body">
+        <div class="fleet-model">Boeing 737 MAX 10</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>230</strong> seats</span>
+          <span class="fleet-spec"><strong>6,110</strong> km range</span>
+          <span class="fleet-spec"><strong>839</strong> km/h speed</span>
+        </div>
+        <p style="font-size:13px;color:var(--silver);line-height:1.6">
+          Our primary narrowbody for regional and short-haul routes. LEAP-1B engines deliver 20% better fuel efficiency over previous generation.
+        </p>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-aircraft-viz" style="font-size:88px">🛸</div>
+      <div class="fleet-body">
+        <div class="fleet-model">Airbus A321neo</div>
+        <div class="fleet-specs">
+          <span class="fleet-spec"><strong>196</strong> seats</span>
+          <span class="fleet-spec"><strong>7,400</strong> km range</span>
+          <span class="fleet-spec"><strong>833</strong> km/h speed</span>
+        </div>
+        <p style="font-size:13px;color:var(--silver);line-height:1.6">
+          The long-range version opens new point-to-point routes. Exceptional fuel efficiency with CFM LEAP-1A engines and sharklet wingtips.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHECK-IN ─── -->
+<section id="checkin">
+  <div class="reveal">
+    <div class="section-label">Travel Services</div>
+    <div class="section-title">Manage Your Trip</div>
+  </div>
+
+  <div class="checkin-grid reveal">
+    <div class="checkin-card" onclick="showCheckinPanel('online')">
+      <span class="checkin-icon">🖥️</span>
+      <div class="checkin-title">Online Check-In</div>
+      <div class="checkin-desc">Check in online 48 hours before departure. Select your seat and download your boarding pass.</div>
+    </div>
+    <div class="checkin-card" onclick="showCheckinPanel('status')">
+      <span class="checkin-icon">🔍</span>
+      <div class="checkin-title">Flight Status</div>
+      <div class="checkin-desc">Track your flight in real time. Get live updates on departure, arrival, and any changes.</div>
+    </div>
+    <div class="checkin-card" onclick="showCheckinPanel('manage')">
+      <span class="checkin-icon">✏️</span>
+      <div class="checkin-title">Manage Booking</div>
+      <div class="checkin-desc">Change your flight date, upgrade your seat, add extras, or cancel your booking online.</div>
+    </div>
+    <div class="checkin-card" onclick="showCheckinPanel('baggage')">
+      <span class="checkin-icon">🧳</span>
+      <div class="checkin-title">Baggage Info</div>
+      <div class="checkin-desc">View your baggage allowance, add extra bags, or track your luggage after arrival.</div>
+    </div>
+  </div>
+
+  <!-- Online Check-In Panel -->
+  <div id="panel-online" class="checkin-panel" style="margin-top:40px;">
+    <div style="max-width:500px; margin: 0 auto; background:var(--navy-mid); border-radius:16px; padding:32px; border:1px solid rgba(201,168,76,0.15);">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--white); margin-bottom:8px;">Online Check-In</h3>
+      <p style="color:var(--silver);font-size:14px;margin-bottom:24px;">Available 48h before departure</p>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Booking Reference</label>
+        <input class="form-input" type="text" placeholder="e.g. BRY123456" style="padding-left:16px;">
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" type="text" placeholder="As on passport" style="padding-left:16px;">
+      </div>
+      <button class="btn-search-flights" onclick="showToast('✅ Check-in initiated! Boarding pass will be sent to your email.')">Proceed to Check-In</button>
+    </div>
+  </div>
+
+  <!-- Flight Status Panel -->
+  <div id="panel-status" class="checkin-panel" style="margin-top:40px;">
+    <div style="max-width:500px; margin: 0 auto; background:var(--navy-mid); border-radius:16px; padding:32px; border:1px solid rgba(201,168,76,0.15);">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--white); margin-bottom:24px;">Flight Status</h3>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Flight Number</label>
+        <input class="form-input" type="text" placeholder="e.g. BRY 401" style="padding-left:16px;">
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">Date</label>
+        <input class="form-input" type="date" style="padding-left:16px;">
+      </div>
+      <button class="btn-search-flights" onclick="showFlightStatus()">Check Status</button>
+      <div id="statusResult" style="margin-top:20px; display:none; background:rgba(46,204,113,0.08); border:1px solid rgba(46,204,113,0.3); border-radius:10px; padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:20px;font-weight:700;color:var(--white);">BRY 401</span>
+          <span style="background:#2ECC71;color:#fff;padding:4px 14px;border-radius:100px;font-size:12px;font-weight:700;">ON TIME ✓</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--silver);font-size:13px;">
+          <span>DXB → LHR &nbsp;|&nbsp; Dep: 10:30 &nbsp;|&nbsp; Arr: 14:45</span>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">Gate B22 · Terminal 3 · A380</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Booking Panel -->
+  <div id="panel-manage" class="checkin-panel" style="margin-top:40px;">
+    <div style="max-width:500px; margin: 0 auto; background:var(--navy-mid); border-radius:16px; padding:32px; border:1px solid rgba(201,168,76,0.15);">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--white); margin-bottom:24px;">Manage Booking</h3>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Booking Reference</label>
+        <input class="form-input" type="text" placeholder="e.g. BRY123456" style="padding-left:16px;">
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="Booking email" style="padding-left:16px;">
+      </div>
+      <button class="btn-search-flights" onclick="showToast('📋 Booking retrieved! Redirecting to manage portal...')">Retrieve Booking</button>
+    </div>
+  </div>
+
+  <!-- Baggage Panel -->
+  <div id="panel-baggage" class="checkin-panel" style="margin-top:40px;">
+    <div style="background:var(--navy-mid); border-radius:16px; padding:32px; border:1px solid rgba(201,168,76,0.15);">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--white); margin-bottom:24px;">Baggage Allowance</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:13px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Economy</div>
+          <div style="font-size:22px;font-weight:700;color:var(--white);">30 kg</div>
+          <div style="font-size:12px;color:var(--silver);margin-top:4px;">Checked + 7kg carry-on</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:13px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Premium Economy</div>
+          <div style="font-size:22px;font-weight:700;color:var(--white);">35 kg</div>
+          <div style="font-size:12px;color:var(--silver);margin-top:4px;">Checked + 10kg carry-on</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:13px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">Business</div>
+          <div style="font-size:22px;font-weight:700;color:var(--white);">50 kg</div>
+          <div style="font-size:12px;color:var(--silver);margin-top:4px;">2x bags + 15kg carry-on</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:13px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.1em;">First Class</div>
+          <div style="font-size:22px;font-weight:700;color:var(--white);">Unlimited</div>
+          <div style="font-size:12px;color:var(--silver);margin-top:4px;">3x bags + 20kg carry-on</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DESTINATIONS MAP ─── -->
+<section id="map-section">
+  <div class="reveal">
+    <div class="section-label">Global Network</div>
+    <div class="section-title">Connecting the World</div>
+  </div>
+
+  <div class="world-map-container reveal">
+    <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+      <!-- Simplified world continents as blobs -->
+      <ellipse cx="500" cy="250" rx="480" ry="230" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+      <path d="M 150 180 C 160 160 200 155 230 165 C 260 175 280 200 270 220 C 260 240 230 250 200 240 C 170 230 140 200 150 180 Z" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.15)" stroke-width="0.8"/>
+      <path d="M 300 130 C 350 110 450 105 500 120 C 550 135 580 180 560 210 C 540 240 490 250 450 240 C 410 230 370 210 340 195 C 310 180 285 150 300 130 Z" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.15)" stroke-width="0.8"/>
+      <path d="M 550 140 C 600 120 700 115 750 130 C 800 145 830 190 810 220 C 790 250 740 260 700 250 C 660 240 620 220 590 200 C 555 178 530 160 550 140 Z" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.15)" stroke-width="0.8"/>
+      <path d="M 570 270 C 610 255 660 260 680 280 C 700 300 690 330 660 340 C 630 350 590 340 570 320 C 550 300 545 282 570 270 Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.12)" stroke-width="0.8"/>
+      <path d="M 170 280 C 200 265 240 270 255 295 C 270 320 255 355 230 365 C 205 375 170 360 155 335 C 140 310 145 292 170 280 Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.12)" stroke-width="0.8"/>
+      <path d="M 830 240 C 870 220 910 230 920 255 C 930 280 910 305 880 310 C 850 315 820 300 815 275 C 810 255 815 248 830 240 Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.12)" stroke-width="0.8"/>
+    </svg>
+
+    <svg style="position:absolute;inset:40px;pointer-events:none;" viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- Route lines -->
+      <path d="M 630 155 Q 560 100 450 135" class="route-line" style="animation-delay:0s"/>
+      <path d="M 630 155 Q 750 120 800 175" class="route-line" style="animation-delay:-1s"/>
+      <path d="M 630 155 Q 500 200 380 185" class="route-line" style="animation-delay:-2s"/>
+      <path d="M 630 155 Q 700 250 640 290" class="route-line" style="animation-delay:-0.5s"/>
+      <path d="M 630 155 Q 760 190 840 255" class="route-line" style="animation-delay:-1.5s"/>
+      <path d="M 450 135 Q 300 120 200 178" class="route-line" style="animation-delay:-0.8s"/>
+      <path d="M 200 178 Q 180 250 170 290" class="route-line" style="animation-delay:-2.2s"/>
+    </svg>
+
+    <!-- Hub -->
+    <div class="map-hub" style="left:68%;top:38%;"></div>
+    <!-- Dots -->
+    <div class="map-dot" style="left:48.7%;top:32.2%;">
+      <div class="map-dot-label">London</div>
+    </div>
+    <div class="map-dot" style="left:54.3%;top:26%;">
+      <div class="map-dot-label">Paris</div>
+    </div>
+    <div class="map-dot" style="left:87%;top:41.5%;">
+      <div class="map-dot-label">Sydney</div>
+    </div>
+    <div class="map-dot" style="left:21.7%;top:42.3%;">
+      <div class="map-dot-label">New York</div>
+    </div>
+    <div class="map-dot" style="left:84%;top:29.5%;">
+      <div class="map-dot-label">Tokyo</div>
+    </div>
+    <div class="map-dot" style="left:18%;top:61%;">
+      <div class="map-dot-label">Buenos Aires</div>
+    </div>
+  </div>
+
+  <div class="map-stats reveal">
+    <div class="map-stat">
+      <span class="map-stat-num">180+</span>
+      <span class="map-stat-lbl">Destinations</span>
+    </div>
+    <div class="map-stat">
+      <span class="map-stat-num">70+</span>
+      <span class="map-stat-lbl">Countries</span>
+    </div>
+    <div class="map-stat">
+      <span class="map-stat-num">6</span>
+      <span class="map-stat-lbl">Continents</span>
+    </div>
+    <div class="map-stat">
+      <span class="map-stat-num">1,200+</span>
+      <span class="map-stat-lbl">Weekly Flights</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWS ─── -->
+<section id="news">
+  <div class="destinations-header reveal">
+    <div>
+      <div class="section-label">Latest</div>
+      <div class="section-title">News & Updates</div>
+    </div>
+    <button class="btn-view-all">View All News →</button>
+  </div>
+  <div class="news-grid reveal">
+    <div class="news-card">
+      <div class="news-img news-img-1"></div>
+      <div class="news-body">
+        <div class="news-cat">Sustainability</div>
+        <div class="news-title">Barry Airlines Achieves Carbon Neutral Status for 2025</div>
+        <div class="news-excerpt">Our commitment to a sustainable future reaches a milestone as we offset 100% of our carbon emissions this year through SAF and reforestation projects.</div>
+        <div class="news-footer">
+          <span class="news-date">12 Apr 2025</span>
+          <span class="news-read">Read More →</span>
+        </div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img news-img-2"></div>
+      <div class="news-body">
+        <div class="news-cat">Fleet</div>
+        <div class="news-title">10 New Boeing 777X Aircraft Join the Barry Fleet</div>
+        <div class="news-excerpt">We welcome the latest addition to our long-haul fleet, featuring the most advanced avionics and cabin technology available on any commercial aircraft.</div>
+        <div class="news-footer">
+          <span class="news-date">28 Mar 2025</span>
+          <span class="news-read">Read More →</span>
+        </div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img news-img-3"></div>
+      <div class="news-body">
+        <div class="news-cat">Awards</div>
+        <div class="news-title">Barry Airlines Named World's Best Airline for 5th Year Running</div>
+        <div class="news-excerpt">Skytrax has once again recognized Barry Airlines as the global leader in aviation excellence, passenger satisfaction, and premium service delivery.</div>
+        <div class="news-footer">
+          <span class="news-date">15 Mar 2025</span>
+          <span class="news-read">Read More →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── APP SECTION ─── -->
+<section id="app-section">
+  <div class="app-inner">
+    <div class="reveal">
+      <div class="section-label">Mobile App</div>
+      <div class="section-title">Travel Smarter<br>with Barry App</div>
+      <div class="app-features">
+        <div class="app-feature">
+          <div class="app-feature-icon">🎫</div>
+          <div class="app-feature-text">
+            <h4>Mobile Boarding Passes</h4>
+            <p>Skip the queues with instant digital boarding passes stored on your device.</p>
+          </div>
+        </div>
+        <div class="app-feature">
+          <div class="app-feature-icon">🔔</div>
+          <div class="app-feature-text">
+            <h4>Real-Time Flight Alerts</h4>
+            <p>Get instant push notifications for gate changes, delays, and boarding calls.</p>
+          </div>
+        </div>
+        <div class="app-feature">
+          <div class="app-feature-icon">🌐</div>
+          <div class="app-feature-text">
+            <h4>In-Flight Entertainment</h4>
+            <p>Stream thousands of movies, shows, and music directly from the app.</p>
+          </div>
+        </div>
+        <div class="app-feature">
+          <div class="app-feature-icon">💳</div>
+          <div class="app-feature-text">
+            <h4>Barry Miles Dashboard</h4>
+            <p>Track and redeem your loyalty miles with one tap.</p>
+          </div>
+        </div>
+      </div>
+      <div class="app-store-btns">
+        <div class="store-btn" onclick="showToast('📱 Redirecting to App Store...')">
+          <span class="store-btn-icon">🍎</span>
+          <span class="store-btn-text">
+            <span class="store-btn-sub">Download on the</span>
+            <span class="store-btn-name">App Store</span>
+          </span>
+        </div>
+        <div class="store-btn" onclick="showToast('📱 Redirecting to Google Play...')">
+          <span class="store-btn-icon">▶️</span>
+          <span class="store-btn-text">
+            <span class="store-btn-sub">Get it on</span>
+            <span class="store-btn-name">Google Play</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="display:flex; justify-content:center;">
+      <div class="app-phone-visual">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>9:41 AM</span>
+              <span>📶 ✉️ 🔋</span>
+            </div>
+            <div class="phone-app-header">
+              <span>✈</span>
+              <span>Barry Airlines</span>
+            </div>
+            <div class="phone-content">
+              <div style="font-size:11px;color:var(--gold);margin-bottom:12px;letter-spacing:0.08em;">UPCOMING FLIGHT</div>
+              <div class="phone-flight-card">
+                <div class="phone-flight-route">
+                  <span class="phone-airport">DXB</span>
+                  <span class="phone-arrow">──✈──</span>
+                  <span class="phone-airport">LHR</span>
+                </div>
+                <div class="phone-flight-time">Today · 10:30 AM · BRY 401</div>
+                <div style="display:flex;justify-content:space-between;margin-top:10px;">
+                  <span style="font-size:11px;background:rgba(46,204,113,0.15);color:#2ECC71;padding:3px 8px;border-radius:100px;font-weight:600;">On Time</span>
+                  <span style="font-size:11px;color:var(--gold);">Gate B22</span>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--gold);margin-bottom:10px;letter-spacing:0.08em;">BARRY MILES</div>
+              <div style="background:rgba(201,168,76,0.08);border-radius:10px;padding:12px;border:1px solid rgba(201,168,76,0.2);">
+                <div style="font-size:22px;font-weight:700;color:var(--gold);">48,320</div>
+                <div style="font-size:10px;color:var(--silver);">Miles Balance · Gold Member</div>
+                <div style="margin-top:8px;background:rgba(255,255,255,0.06);border-radius:6px;height:6px;">
+                  <div style="width:48%;height:100%;background:var(--gradient-gold);border-radius:6px;"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">1,680 mi to Platinum</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<section id="newsletter">
+  <div class="section-label" style="color:var(--gold);">Stay Connected</div>
+  <div class="section-title" style="font-size:clamp(28px,4vw,44px);">Never Miss a Deal</div>
+  <p style="font-size:15px;color:var(--silver);margin-top:12px;">Subscribe to get exclusive offers, travel inspiration, and Barry Miles updates delivered to your inbox.</p>
+  <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+    <input class="newsletter-input" type="email" placeholder="Your email address" required>
+    <button class="btn-newsletter" type="submit">Subscribe ✉️</button>
+  </form>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:16px;">No spam ever. Unsubscribe at any time. By subscribing, you agree to our Privacy Policy.</p>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex;">
+        <div class="nav-logo-icon">✈</div>
+        <div class="nav-logo-text">Barry <span>Airlines</span></div>
+      </a>
+      <p>Connecting people and cultures across the globe since 1985. Your journey is our passion — from the moment you dream of a destination to the moment you arrive.</p>
+      <div class="footer-socials">
+        <button class="social-btn" onclick="showToast('Following on Facebook...')">f</button>
+        <button class="social-btn" onclick="showToast('Following on Twitter/X...')">𝕏</button>
+        <button class="social-btn" onclick="showToast('Following on Instagram...')">📷</button>
+        <button class="social-btn" onclick="showToast('Following on LinkedIn...')">in</button>
+        <button class="social-btn" onclick="showToast('Subscribing on YouTube...')">▶</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Fly</h4>
+      <ul>
+        <li><a href="#">Book a Flight</a></li>
+        <li><a href="#">Flight Status</a></li>
+        <li><a href="#">Check-In</a></li>
+        <li><a href="#">Manage Booking</a></li>
+        <li><a href="#">Special Offers</a></li>
+        <li><a href="#">Group Bookings</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Experience</h4>
+      <ul>
+        <li><a href="#">First Class</a></li>
+        <li><a href="#">Business Class</a></li>
+        <li><a href="#">Premium Economy</a></li>
+        <li><a href="#">Economy</a></li>
+        <li><a href="#">In-Flight Dining</a></li>
+        <li><a href="#">Entertainment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Barry Miles</h4>
+      <ul>
+        <li><a href="#">Join Free</a></li>
+        <li><a href="#">Earn Miles</a></li>
+        <li><a href="#">Redeem Miles</a></li>
+        <li><a href="#">Partner Benefits</a></li>
+        <li><a href="#">Tier Benefits</a></li>
+        <li><a href="#">Miles Calculator</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Baggage Policy</a></li>
+        <li><a href="#">Visa Information</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-copy">© 2025 Barry Airlines. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ─── MODALS ─── -->
+<!-- Login / Register Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="loginTab" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="modal-tab" id="registerTab" onclick="switchAuthTab('register')">Join Barry Miles</button>
+    </div>
+
+    <div id="loginForm">
+      <div class="modal-title">Welcome Back</div>
+      <div class="modal-sub">Sign in to manage bookings & check your miles</div>
+      <div class="modal-form">
+        <input class="modal-input" type="email" placeholder="Email address">
+        <input class="modal-input" type="password" placeholder="Password">
+        <button class="btn-search-flights" onclick="doLogin()">Sign In →</button>
+        <div class="modal-divider">or</div>
+        <button class="btn-secondary" style="width:100%;padding:12px;text-align:center;justify-content:center;" onclick="showToast('🔗 Redirecting to social login...')">Continue with Google</button>
+        <p style="font-size:13px;color:var(--text-muted);text-align:center;cursor:pointer;" onclick="showToast('📧 Password reset email sent!')">Forgot your password?</p>
+      </div>
+    </div>
+
+    <div id="registerForm" style="display:none;">
+      <div class="modal-title">Join Barry Miles</div>
+      <div class="modal-sub">Start earning miles on your very first flight</div>
+      <div class="modal-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <input class="modal-input" type="text" placeholder="First Name">
+          <input class="modal-input" type="text" placeholder="Last Name">
+        </div>
+        <input class="modal-input" type="email" placeholder="Email address">
+        <input class="modal-input" type="password" placeholder="Create password">
+        <input class="modal-input" type="date" placeholder="Date of Birth">
+        <button class="btn-search-flights" onclick="doRegister()">Create Account & Join →</button>
+        <p style="font-size:12px;color:var(--text-muted);text-align:center;line-height:1.6;">By joining, you agree to our Terms & Conditions and Privacy Policy. Membership is free forever.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Flight Results Overlay -->
+<div class="results-overlay" id="resultsOverlay">
+  <div class="results-header">
+    <button class="results-back" onclick="closeResults()">← Back to Search</button>
+    <div id="resultsTitle" style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--white);"></div>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+    <button class="dest-filter active" onclick="sortResults(this,'cheapest')">💰 Cheapest First</button>
+    <button class="dest-filter" onclick="sortResults(this,'shortest')">⚡ Shortest Flight</button>
+    <button class="dest-filter" onclick="sortResults(this,'earliest')">🌅 Earliest Departure</button>
+    <button class="dest-filter" onclick="sortResults(this,'best')">⭐ Best Value</button>
+  </div>
+
+  <div class="results-list" id="resultsList"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Success!</span>
+</div>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// ─── LOADING ───
+window.addEventListener('load', () => {
+  const bar = document.getElementById('loadProgress');
+  const pct = document.getElementById('loadPct');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 18;
+    if (p >= 100) { p = 100; clearInterval(iv); }
+    bar.style.width = p + '%';
+    pct.textContent = Math.floor(p) + '%';
+    if (p === 100) setTimeout(() => document.getElementById('loading').classList.add('done'), 400);
+  }, 80);
+});
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ─── SCROLL REVEAL ───
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ─── MOBILE NAV ───
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ─── BOOKING ───
+let pax = { adults: 1, children: 0, infants: 0 };
+let tripType = 'roundtrip';
+
+function setTripType(btn, type) {
+  document.querySelectorAll('.booking-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  tripType = type;
+  const rg = document.getElementById('returnGroup');
+  if (type === 'oneway') rg.style.display = 'none';
+  else rg.style.display = '';
+}
+
+function togglePassengers() {
+  document.getElementById('passDropdown').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.form-passengers')) document.getElementById('passDropdown').classList.remove('open');
+});
+
+function adjustPax(type, delta) {
+  pax[type] = Math.max(type === 'adults' ? 1 : 0, Math.min(9, pax[type] + delta));
+  document.getElementById(type + 'Val').textContent = pax[type];
+  const total = pax.adults + pax.children + pax.infants;
+  const parts = [];
+  if (pax.adults) parts.push(pax.adults + ' Adult' + (pax.adults > 1 ? 's' : ''));
+  if (pax.children) parts.push(pax.children + ' Child' + (pax.children > 1 ? 'ren' : ''));
+  if (pax.infants) parts.push(pax.infants + ' Infant' + (pax.infants > 1 ? 's' : ''));
+  document.getElementById('passDisplay').value = parts.join(', ');
+}
+
+const flightData = [
+  { dep: '06:15', arr: '10:45', dur: '7h 30m', stops: 'Non-stop', cabin: 'Economy', price: 489, airline: 'BRY 201', aircraft: 'A380' },
+  { dep: '10:30', arr: '15:00', dur: '7h 30m', stops: 'Non-stop', cabin: 'Business', price: 1450, airline: 'BRY 401', aircraft: '777X' },
+  { dep: '13:00', arr: '20:20', dur: '9h 20m', stops: '1 Stop', cabin: 'Economy', price: 349, airline: 'BRY 115', aircraft: '787' },
+  { dep: '16:30', arr: '21:00', dur: '7h 30m', stops: 'Non-stop', cabin: 'Premium Economy', price: 780, airline: 'BRY 503', aircraft: 'A350' },
+  { dep: '21:45', arr: '06:15+1', dur: '7h 30m', stops: 'Non-stop', cabin: 'First Class', price: 4200, airline: 'BRY 801', aircraft: 'A380' },
+];
+
+function searchFlights() {
+  const from = document.getElementById('fromInput').value.trim();
+  const to = document.getElementById('toInput').value.trim();
+  if (!from || !to) { showToast('⚠️ Please enter origin and destination'); return; }
+  document.getElementById('resultsTitle').textContent = from + ' → ' + to;
+  renderResults(flightData);
+  document.getElementById('resultsOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderResults(data) {
+  const list = document.getElementById('resultsList');
+  const from = document.getElementById('fromInput').value.trim().split(' ')[0] || 'DXB';
+  const to = document.getElementById('toInput').value.trim().split(' ')[0] || 'LHR';
+  list.innerHTML = data.map((f, i) => `
+    <div class="flight-result-card" style="animation: fadeUp 0.4s ease ${i*0.08}s both;">
+      <div>
+        <div class="fr-airport">${f.dep}</div>
+        <div class="fr-city">${from}</div>
+        <div class="fr-time">${f.airline}</div>
+      </div>
+      <div class="fr-middle">
+        <div class="fr-duration">${f.dur}</div>
+        <div class="fr-line"></div>
+        <div class="fr-stops">${f.stops}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${f.aircraft}</div>
+      </div>
+      <div>
+        <div class="fr-airport">${f.arr}</div>
+        <div class="fr-city">${to}</div>
+      </div>
+      <div style="text-align:center;">
+        <span class="fr-cabin-badge">${f.cabin}</span>
+      </div>
+      <div class="fr-price-col">
+        <div class="fr-price">$${f.price.toLocaleString()}</div>
+        <div class="fr-price-sub">per person · one way</div>
+        <button class="fr-select" onclick="selectFlight('${f.airline}','${f.cabin}','${f.price}')">Select →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function sortResults(btn, type) {
+  document.querySelectorAll('.dest-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let sorted = [...flightData];
+  if (type === 'cheapest') sorted.sort((a,b) => a.price - b.price);
+  else if (type === 'shortest') sorted.sort((a,b) => parseInt(a.dur) - parseInt(b.dur));
+  else if (type === 'earliest') sorted.sort((a,b) => a.dep.localeCompare(b.dep));
+  else sorted.sort((a,b) => (b.price/2 + (a.stops==='Non-stop'?100:0)) - (a.price/2 + (b.stops==='Non-stop'?100:0)));
+  renderResults(sorted);
+}
+
+function selectFlight(flight, cabin, price) {
+  closeResults();
+  showToast('🎉 Flight ' + flight + ' (' + cabin + ') selected! Proceeding to payment...');
+}
+
+function closeResults() {
+  document.getElementById('resultsOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── QUICK BOOK ───
+function quickBook(dest) {
+  document.getElementById('toInput').value = dest;
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('fromInput').focus(), 600);
+}
+
+// ─── DESTINATIONS FILTER ───
+function filterDest(btn, cat) {
+  document.querySelectorAll('.dest-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('🌍 Showing ' + (cat === 'all' ? 'all destinations' : cat.toUpperCase() + ' destinations'));
+}
+
+// ─── CABIN TABS ───
+function showCabin(cabin, btn) {
+  document.querySelectorAll('.cabin-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cabin-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('cabin-' + cabin).classList.add('active');
+}
+
+// ─── LOYALTY TIER ───
+function selectTier(card) {
+  document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+}
+
+// ─── CHECK-IN PANELS ───
+function showCheckinPanel(type) {
+  document.querySelectorAll('.checkin-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + type).classList.add('active');
+  document.getElementById('panel-' + type).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function showFlightStatus() {
+  document.getElementById('statusResult').style.display = 'block';
+  showToast('✅ Flight found and status loaded!');
+}
+
+// ─── MODAL ───
+function openModal(tab) {
+  document.getElementById('authModal').classList.add('open');
+  switchAuthTab(tab);
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function switchAuthTab(tab) {
+  document.getElementById('loginTab').classList.toggle('active', tab==='login');
+  document.getElementById('registerTab').classList.toggle('active', tab==='register');
+  document.getElementById('loginForm').style.display = tab==='login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab==='register' ? '' : 'none';
+}
+document.getElementById('authModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('authModal')) closeModal('authModal');
+});
+
+function doLogin() {
+  closeModal('authModal');
+  showToast('👋 Welcome back! You are now signed in.');
+}
+function doRegister() {
+  closeModal('authModal');
+  showToast('🎉 Welcome to Barry Miles! Your account has been created.');
+}
+
+// ─── NEWSLETTER ───
+function subscribeNewsletter(e) {
+  e.preventDefault();
+  showToast('✉️ You\'re subscribed! Check your inbox for a confirmation.');
+  e.target.reset();
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── SET MIN DATE ───
+(function() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('depDate').min = today;
+  document.getElementById('retDate').min = today;
+  document.getElementById('depDate').value = today;
+  const ret = new Date(); ret.setDate(ret.getDate() + 7);
+  document.getElementById('retDate').value = ret.toISOString().split('T')[0];
+})();
+
+// ─── KEYBOARD ESC ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal('authModal');
+    closeResults();
+  }
+});
+</script>
+</body>
+</html>
